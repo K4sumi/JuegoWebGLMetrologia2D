@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" preserveAspectRatio="none">
+  <g transform="translate(500 0) scale(-1 1)">
+    <path d="M70 20 H430 Q490 20 490 80 V250 Q490 310 430 310 H395 L440 392 L320 310 H70 Q10 310 10 250 V80 Q10 20 70 20 Z" fill="#1d2433" fill-opacity=".14" transform="translate(0 10)" vector-effect="non-scaling-stroke"/>
+    <path d="M70 20 H430 Q490 20 490 80 V250 Q490 310 430 310 H395 L440 392 L320 310 H70 Q10 310 10 250 V80 Q10 20 70 20 Z" fill="#fff" stroke="#1d2433" stroke-width="7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

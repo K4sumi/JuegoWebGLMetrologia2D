@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 609" overflow="visible">
+  <rect x="35" y="30" width="373" height="547" fill="#fff" fill-opacity=".16"/>
+  <rect x="368" y="54" width="14" height="339" rx="7" fill="#fff" fill-opacity=".5"/>
+  <rect x="346" y="54" width="7" height="208" rx="3.5" fill="#fff" fill-opacity=".35"/>
+  <g stroke="#3f6d12" stroke-width="5" stroke-linecap="round" fill="#3f6d12" font-family="ui-rounded, 'Arial Rounded MT Bold', 'Segoe UI', sans-serif" font-weight="800" font-size="22">
+    <line x1="39" y1="522.3" x2="59" y2="522.3"/><line x1="39" y1="467.6" x2="73" y2="467.6"/><text stroke="none" x="81" y="475.6">10</text><line x1="39" y1="412.9" x2="59" y2="412.9"/><line x1="39" y1="358.2" x2="73" y2="358.2"/><text stroke="none" x="81" y="366.2">20</text><line x1="39" y1="303.5" x2="59" y2="303.5"/><line x1="39" y1="248.8" x2="73" y2="248.8"/><text stroke="none" x="81" y="256.8">30</text><line x1="39" y1="194.1" x2="59" y2="194.1"/><line x1="39" y1="139.4" x2="73" y2="139.4"/><text stroke="none" x="81" y="147.4">40</text><line x1="39" y1="84.7" x2="59" y2="84.7"/>
+  </g>
+  <path d="M417.0 110 H480 Q500 110 500 130 V400 Q500 420 480 420 H417.0" fill="none" stroke="#8cc63f" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M26.0 30 V564.0 Q26.0 586.0 48.0 586.0 H395.0 Q417.0 586.0 417.0 564.0 V30" fill="none" stroke="#8cc63f" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M22.4 30 h25.2" stroke="#8cc63f" stroke-width="16.2" stroke-linecap="round"/>
+  <path d="M395.4 30 h25.2" stroke="#8cc63f" stroke-width="16.2" stroke-linecap="round"/>
+  <path d="M26.0 30 V564.0 Q26.0 586.0 48.0 586.0 H395.0 Q417.0 586.0 417.0 564.0 V30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" transform="translate(-3.96 0)"/>
+</svg>

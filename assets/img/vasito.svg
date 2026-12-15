@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 239" overflow="visible">
+  <rect x="16" y="10" width="165" height="220" fill="#fff" fill-opacity=".16"/>
+  <rect x="141" y="34" width="14" height="136" rx="7" fill="#fff" fill-opacity=".5"/>
+  <rect x="119" y="34" width="7" height="84" rx="3.5" fill="#fff" fill-opacity=".35"/>
+  <g stroke="#9a4a00" stroke-width="5" stroke-linecap="round" fill="#9a4a00" font-family="ui-rounded, 'Arial Rounded MT Bold', 'Segoe UI', sans-serif" font-weight="800" font-size="22">
+    <line x1="20" y1="175.0" x2="40" y2="175.0"/><line x1="20" y1="120.0" x2="54" y2="120.0"/><text stroke="none" x="62" y="128.0">10</text><line x1="20" y1="65.0" x2="40" y2="65.0"/>
+  </g>
+  <path d="M189.0 52 H212 Q232 52 232 72 V130 Q232 150 212 150 H189.0" fill="none" stroke="#ff8a1f" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M8.0 10 V216.0 Q8.0 238.0 30.0 238.0 H167.0 Q189.0 238.0 189.0 216.0 V10" fill="none" stroke="#ff8a1f" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M4.8 10 h22.4" stroke="#ff8a1f" stroke-width="14.4" stroke-linecap="round"/>
+  <path d="M169.8 10 h22.4" stroke="#ff8a1f" stroke-width="14.4" stroke-linecap="round"/>
+  <path d="M8.0 10 V216.0 Q8.0 238.0 30.0 238.0 H167.0 Q189.0 238.0 189.0 216.0 V10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" transform="translate(-3.52 0)"/>
+</svg>

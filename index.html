@@ -1,107 +1,204 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity WebGL Player | juego metrologia 2D</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body>
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Metrología para niños</title>
+  <meta name="description" content="Juego educativo de metrología para niños: mide agua, suma barras e identifica instrumentos de medición con Miss Minutes. Por DarkRocky Studios.">
+  <meta name="theme-color" content="#2e4d7b">
+  <meta property="og:title" content="Metrología para niños">
+  <meta property="og:description" content="Mide agua, suma barras e identifica instrumentos de medición.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/img/registrate.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="registro">
+
+  <!-- Registro: pantalla responsive fuera del escenario 16:9 -->
+  <main id="registro" class="registro" aria-labelledby="registro-titulo">
+    <h1 id="registro-titulo" class="registro__titulo">
+      <img src="assets/img/registrate.webp" alt="¡Regístrate al mejor juego del mundo!" width="1662" height="95">
+    </h1>
+    <form id="form-registro" class="registro__form" novalidate>
+      <p id="aviso" class="registro__aviso" role="status" aria-live="polite"></p>
+      <label class="campo">
+        <span class="campo__nombre">Nombre</span>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="nickname" placeholder="Ingrese nombre" maxlength="40" required>
+      </label>
+      <label class="campo">
+        <span class="campo__nombre">Correo</span>
+        <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="Ingrese email" required>
+      </label>
+      <label class="campo">
+        <span class="campo__nombre">Contraseña</span>
+        <input id="f-clave" name="clave" type="password" autocomplete="current-password" placeholder="Ingrese password" minlength="6" required>
+      </label>
+      <button id="btn-entrar" class="flecha" type="submit">
+        <img src="assets/img/boton-flecha.webp" alt="" width="403" height="269">
+        <span class="sr">Entrar al juego</span>
+      </button>
+      <p class="registro__nota">Si ya tienes cuenta, entras con tu correo y contraseña. Si no, te la creamos al instante.</p>
+    </form>
+  </main>
+
+  <!-- Escenario 16:9 (1920×1080 lógicos), escalado para caber en la pantalla -->
+  <div id="marco" class="marco" hidden>
+    <div id="stage" class="stage">
+
+      <!-- MENÚ PRINCIPAL -->
+      <section id="menu" class="escena" data-bg="assets/img/metrologia.webp" aria-label="Menú principal" hidden>
+        <img class="fondo" src="assets/img/metrologia.webp" alt="" style="left:-13px;top:-10px;width:1950px;height:1097px">
+        <h1 class="sr">Metrología para niños</h1>
+        <nav class="menu__juegos" aria-label="Elige un juego">
+          <button class="dorado" data-ir="juego1" style="left:497px;top:553px;width:260px;height:50px">Juego 1</button>
+          <button class="dorado" data-ir="juego2" style="left:641px;top:440px;width:260px;height:50px">Juego 2</button>
+          <button class="dorado" data-ir="juego3" style="left:813px;top:553px;width:260px;height:50px">Juego 3</button>
+        </nav>
+        <img class="logo-drk" src="assets/img/dr-robotics-blanco.webp" alt="" style="left:303px;top:1006px;width:70px;height:70px">
+        <p class="by">By DarkRocky studios</p>
+        <div class="mm-intro" data-intro="menu">
+          <img class="mm mm--a" src="assets/img/miss-minutes-hello.webp" alt="" style="left:1374px;top:270px;width:186px;height:209px;--origen:50% 100%">
+          <div class="nube nube--2" style="left:1484px;top:47px;width:418px;height:276px">
+            <p>Hello!<br>My name is Miss Minutes!</p>
+          </div>
         </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-webgl-logo"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">juego metrologia 2D</div>
+      </section>
+
+      <!-- JUEGO 1: AGUA -->
+      <section id="juego1" class="escena" data-bg="assets/img/lab-agua.svg" aria-label="Juego 1: medir agua" hidden>
+        <img class="fondo" src="assets/img/lab-agua.svg" alt="" style="left:0;top:0;width:1920px;height:1080px">
+
+        <div class="j1-controles" role="group" aria-label="Controles">
+          <button class="pildora" id="j1-mas" type="button">+5L</button>
+          <button class="pildora" id="j1-menos" type="button">−5L</button>
+          <div class="segmento" role="radiogroup" aria-label="Vaso a llenar">
+            <button type="button" role="radio" aria-checked="true" data-vaso="0">Sin seleccionar</button>
+            <button type="button" role="radio" aria-checked="false" data-vaso="1">Vasito</button>
+            <button type="button" role="radio" aria-checked="false" data-vaso="2">Vasote</button>
+          </div>
+        </div>
+
+        <div class="recipiente" id="r-vasito" data-vaso="1" style="left:276px;top:792px;width:240px;height:239px">
+          <img src="assets/img/vasito.svg" alt="">
+        </div>
+        <div class="agua" id="a-vasito" style="left:292px;top:806px;width:165px;height:216px"><i></i></div>
+        <div class="recipiente" id="r-vasote" data-vaso="2" style="left:691px;top:677px;width:309px;height:355px">
+          <img src="assets/img/vasote.svg" alt="">
+        </div>
+        <div class="agua" id="a-vasote" style="left:700px;top:696px;width:246px;height:324px"><i></i></div>
+        <div class="recipiente" id="r-jarrita" style="left:1139px;top:419px;width:515px;height:609px">
+          <img src="assets/img/jarrita.svg" alt="">
+        </div>
+        <div class="agua" id="a-jarrita" style="left:1174px;top:456px;width:373px;height:540px"><i></i></div>
+
+        <output class="litros" id="l-vasito" style="left:275px;top:940px;width:200px;font-size:58px">0L</output>
+        <output class="litros" id="l-vasote" style="left:723px;top:830px;width:200px;font-size:74px">0L</output>
+        <output class="litros" id="l-jarrita" style="left:1178px;top:768px;width:365px;font-size:104px">50L</output>
+        <p class="sr" aria-live="polite" id="j1-estado"></p>
+
+        <div class="mm-intro" data-intro="juego1">
+          <img class="mm mm--a" src="assets/img/miss-minutes-2.webp" alt="" style="left:1699px;top:815px;width:189px;height:225px">
+          <img class="mm mm--b" src="assets/img/miss-minutes-1.webp" alt="" style="left:1666px;top:815px;width:230px;height:226px;--origen:50% 100%">
+          <div class="nube" style="left:1362px;top:316px;width:516px;height:464px">
+            <p style="top:118px">Holi gamer!<br>Welcome to the 1st game</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- JUEGO 2: BARRAS -->
+      <section id="juego2" class="escena" data-bg="assets/img/lab-barras.svg" aria-label="Juego 2: sumar barras" hidden>
+        <img class="fondo" src="assets/img/lab-barras.svg" alt="" style="left:0;top:0;width:1920px;height:1080px">
+
+        <div class="espacio" data-espacio="0" style="left:42px;top:336px;width:443px;height:69px"></div>
+        <img class="signo" src="assets/img/signo-mas.svg" alt="más" style="left:510px;top:336px;width:68px;height:68px">
+        <div class="espacio" data-espacio="1" style="left:604px;top:336px;width:443px;height:69px"></div>
+        <img class="signo" src="assets/img/signo-mas.svg" alt="más" style="left:1068px;top:337px;width:68px;height:68px">
+        <div class="espacio" data-espacio="2" style="left:1168px;top:336px;width:443px;height:69px"></div>
+        <img class="signo" src="assets/img/signo-igual.svg" alt="igual" style="left:1637px;top:336px;width:68px;height:68px">
+        <output class="total" id="j2-total" aria-live="polite" style="left:1730px;top:340px;width:180px">0CM</output>
+        <p class="rotulo" style="left:1730px;top:404px;width:180px">En Total</p>
+
+        <div class="papelera" id="papelera" style="left:6px;top:719px;width:273px;height:213px">
+          <img src="assets/img/papelerawalle.webp" alt="">
+        </div>
+        <p class="rotulo rotulo--basura" style="left:36px;top:614px;width:207px">Basura</p>
+
+        <div id="barras" class="barras" aria-label="Barras"></div>
+
+        <div class="j2-botones">
+          <button class="crear" data-cm="40" style="left:299px;--c:#b691ff">40CM</button>
+          <button class="crear" data-cm="30" style="left:601px;--c:#6fff79">30CM</button>
+          <button class="crear" data-cm="20" style="left:900px;--c:#ff6161">20CM</button>
+          <button class="crear" data-cm="10" style="left:1200px;--c:#ffa652">10CM</button>
+          <button class="crear crear--sumar" id="j2-sumar" style="left:1481px;--c:#d6bfbf">Sumar</button>
+        </div>
+
+        <div class="mm-intro" data-intro="juego2">
+          <img class="mm mm--a" src="assets/img/miss-minute-2.webp" alt="" style="left:646px;top:605px;width:406px;height:348px">
+          <img class="mm mm--b" src="assets/img/miss-minutes-4.webp" alt="" style="left:1284px;top:192px;width:424px;height:316px">
+          <div class="nube" style="left:323px;top:222px;width:516px;height:464px">
+            <p style="top:126px">Hello Again<br>Welcome to the 2nd game</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- JUEGO 3: IDENTIFICA -->
+      <section id="juego3" class="escena" data-bg="" aria-label="Juego 3: identifica instrumentos" hidden>
+        <div class="piso piso--papel" style="top:0;height:1080px"></div>
+        <p class="nombre-objeto" id="j3-nombre" aria-live="polite"></p>
+        <div class="instrumentos">
+          <button class="instrumento" data-n="Peso Digital" data-a="peso-digital" style="left:226px;top:178px;width:288px;height:260px"><img src="assets/img/peso.webp" alt="Peso digital"></button>
+          <button class="instrumento" data-n="Regla" data-a="regla" style="left:807px;top:178px;width:364px;height:260px"><img src="assets/img/regla.webp" alt="Regla"></button>
+          <button class="instrumento" data-n="Reloj Análogo" data-a="reloj" style="left:1423px;top:153px;width:280px;height:260px"><img src="assets/img/reloj.webp" alt="Reloj análogo"></button>
+          <button class="instrumento" data-n="Cinta Métrica" data-a="metro" style="left:203px;top:517px;width:288px;height:233px"><img src="assets/img/metro.webp" alt="Cinta métrica"></button>
+          <button class="instrumento" data-n="Multímetro" data-a="multimetro" style="left:792px;top:491px;width:331px;height:301px"><img src="assets/img/multimetro.webp" alt="Multímetro"></button>
+          <button class="instrumento" data-n="Cronómetro" data-a="cronometro" style="left:1423px;top:444px;width:288px;height:320px"><img src="assets/img/cronometro.webp" alt="Cronómetro"></button>
+          <button class="instrumento" data-n="Tensiómetro Digital" data-a="tensiometro-digital" style="left:226px;top:828px;width:299px;height:238px"><img src="assets/img/tensiometro-digital.webp" alt="Tensiómetro digital"></button>
+          <button class="instrumento" data-n="Estetoscopio" data-a="estetoscopio" style="left:810px;top:828px;width:304px;height:238px"><img src="assets/img/estetoscopio.webp" alt="Estetoscopio"></button>
+          <button class="instrumento" data-n="Termómetro digital" data-a="termometro-digital" style="left:1434px;top:824px;width:288px;height:242px"><img src="assets/img/termometro-digital.webp" alt="Termómetro digital"></button>
+        </div>
+
+        <div class="mm-intro" data-intro="juego3">
+          <img class="mm mm--a" src="assets/img/miss-minutes-5.webp" alt="" style="left:712px;top:507px;width:495px;height:376px">
+          <img class="mm mm--b" src="assets/img/miss-minutes-3.webp" alt="" style="left:1336px;top:81px;width:491px;height:475px">
+          <div class="nube nube--plana" style="left:411px;top:241px;width:505px;height:290px">
+            <p style="top:96px">Welcome to the 3rd game</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Barra superior común a los juegos -->
+      <div class="hud" id="hud">
+        <button class="dorado hud__omitir" id="btn-omitir" type="button">Omitir instrucciones</button>
+        <button class="dorado hud__volver" id="btn-volver" type="button">Volver</button>
       </div>
     </div>
-    <script>
-      var container = document.querySelector("#unity-container");
-      var canvas = document.querySelector("#unity-canvas");
-      var loadingBar = document.querySelector("#unity-loading-bar");
-      var progressBarFull = document.querySelector("#unity-progress-bar-full");
-      var fullscreenButton = document.querySelector("#unity-fullscreen-button");
-      var warningBanner = document.querySelector("#unity-warning");
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
+    <!-- Controles del marco: fuera del arte del juego -->
+    <div class="ajustes">
+      <button id="btn-sonido" class="icono" type="button" aria-pressed="false" aria-label="Silenciar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M4 9h4l5-4v14l-5-4H4zM16 9l6 6M22 9l-6 6"/></svg>
+      </button>
+      <button id="btn-pantalla" class="icono" type="button" aria-label="Pantalla completa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+      </button>
+    </div>
+  </div>
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Juego Web Metrologia 2D.loader.js";
-      var config = {
-        dataUrl: buildUrl + "/Juego Web Metrologia 2D.data",
-        frameworkUrl: buildUrl + "/Juego Web Metrologia 2D.framework.js",
-        codeUrl: buildUrl + "/Juego Web Metrologia 2D.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "DefaultCompany",
-        productName: "juego metrologia 2D",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-      };
+  <!-- Aviso para celular en vertical -->
+  <div id="girar" class="girar" hidden>
+    <div class="girar__caja" role="dialog" aria-modal="true" aria-labelledby="girar-t">
+      <svg class="girar__cel" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="44" rx="5"/><path d="M28 46h8"/></svg>
+      <p id="girar-t">Gira tu celular para ver el juego en grande.</p>
+      <button id="btn-seguir" class="dorado dorado--suelto" type="button">Seguir así</button>
+    </div>
+  </div>
 
-      // By default Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
+  <!-- Transición de escena: barrido de manecilla de reloj -->
+  <div id="barrido" class="barrido" aria-hidden="true"><i></i></div>
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        container.className = "unity-mobile";
-        // Avoid draining fillrate performance on mobile devices,
-        // and default/override low DPI mode on mobile browsers.
-        config.devicePixelRatio = 1;
-        unityShowBanner('WebGL builds are not supported on mobile devices.');
-      } else {
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
-      }
-      loadingBar.style.display = "block";
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          progressBarFull.style.width = 100 * progress + "%";
-        }).then((unityInstance) => {
-          loadingBar.style.display = "none";
-          fullscreenButton.onclick = () => {
-            unityInstance.SetFullscreen(1);
-          };
-        }).catch((message) => {
-          alert(message);
-        });
-      };
-      document.body.appendChild(script);
-    </script>
-  </body>
+  <script src="game.js"></script>
+</body>
 </html>
