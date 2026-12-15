@@ -21,7 +21,7 @@ Esta versión es un **remaster web**: el mismo juego (pantallas, textos, voces, 
 - Fondos de laboratorio redibujados en vector. Los originales eran imágenes de stock con marca de agua.
 - Vasos de vidrio vectoriales con marcas cada 5 L, globos de texto y signos nítidos a cualquier tamaño.
 - Transición de escena con una manecilla de reloj, animaciones de Miss Minutes y respuesta visual al tocar cada botón.
-- Botones de sonido y pantalla completa, aviso para girar el celular, navegación con teclado y respeto por «reducir movimiento».
+- Control de volumen (subir, bajar y silenciar, también en iPhone), pantalla completa, aviso para girar el celular, navegación con teclado y respeto por «reducir movimiento».
 
 ## Publicado
 

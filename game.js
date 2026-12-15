@@ -20,7 +20,35 @@
   const voz = new Audio();
   voz.preload = "auto";
   let silencio = localStorage.getItem("mpn-silencio") === "1";
-  voz.muted = silencio;
+  let volumen = parseFloat(localStorage.getItem("mpn-volumen") ?? "0.8");
+  if (!(volumen >= 0 && volumen <= 1)) volumen = 0.8;
+
+  /* Volumen: en iPhone/iPad el volumen de <audio> es de solo lectura, así que
+     la voz pasa por un nodo de ganancia de Web Audio. Se crea dentro del
+     primer gesto del usuario (si no, el navegador lo deja suspendido). */
+  let ctx = null, ganancia = null;
+  function aplicarVolumen() {
+    const v = silencio ? 0 : volumen;
+    if (ganancia) ganancia.gain.setTargetAtTime(v, ctx.currentTime, 0.03);
+    else voz.volume = v;
+  }
+  function prepararWebAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || location.protocol === "file:") return; // en file:// Web Audio silencia el <audio>
+    if (!ctx) {
+      try {
+        ctx = new AC();
+        ganancia = ctx.createGain();
+        ctx.createMediaElementSource(voz).connect(ganancia).connect(ctx.destination);
+        voz.volume = 1;
+      } catch { ctx = ganancia = null; }
+    }
+    if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
+    aplicarVolumen();
+  }
+  addEventListener("pointerdown", prepararWebAudio, { passive: true });
+  addEventListener("keydown", prepararWebAudio);
+  aplicarVolumen();
 
   function decir(clip) {
     voz.pause();
@@ -45,7 +73,7 @@
     voz.dataset.ok = "1";
     voz.src = "assets/audio/primer-audio-juego-3.m4a";
     voz.muted = true;
-    voz.play().then(() => { voz.pause(); voz.muted = silencio; }).catch(() => { voz.muted = silencio; });
+    voz.play().then(() => { voz.pause(); voz.muted = false; }).catch(() => { voz.muted = false; });
   }
 
   /* ─────────────── Escalado del escenario ─────────────── */
@@ -59,6 +87,9 @@
     stage.style.transform = `translate(${ox}px, ${oy}px) scale(${escala})`;
     marco.scrollTop = marco.scrollLeft = stage.scrollTop = stage.scrollLeft = 0;
     document.documentElement.style.setProperty("--escala", escala);
+    // Los controles de sonido van en la franja que sobre (abajo o a los lados)
+    // para no tapar el juego; si no sobra nada, el deslizador se pliega.
+    document.body.dataset.ajustes = oy >= 64 ? "abajo" : ox >= 64 ? "lado" : "plegado";
     revisarOrientacion();
   }
   addEventListener("resize", ajustar);
@@ -493,16 +524,32 @@
   }
 
   /* ─────────────── Ajustes ─────────────── */
-  const btnSonido = $("#btn-sonido");
+  const btnSonido = $("#btn-sonido"), barraVol = $("#vol");
   function pintarSonido() {
-    btnSonido.setAttribute("aria-pressed", String(silencio));
-    btnSonido.setAttribute("aria-label", silencio ? "Activar sonido" : "Silenciar");
+    const mudo = silencio || volumen === 0;
+    const pct = Math.round(volumen * 100);
+    btnSonido.setAttribute("aria-pressed", String(mudo));
+    btnSonido.setAttribute("aria-label", mudo ? "Activar sonido" : "Silenciar");
+    btnSonido.dataset.nivel = mudo ? "0" : volumen < 0.5 ? "1" : "2";
+    barraVol.value = silencio ? 0 : pct;
+    barraVol.style.setProperty("--p", (silencio ? 0 : pct) + "%");
+    barraVol.setAttribute("aria-valuetext", mudo ? "Sin sonido" : `${pct} %`);
+  }
+  function guardarSonido() {
+    localStorage.setItem("mpn-silencio", silencio ? "1" : "0");
+    localStorage.setItem("mpn-volumen", String(volumen));
+    aplicarVolumen();
+    pintarSonido();
   }
   btnSonido.addEventListener("click", () => {
-    silencio = !silencio;
-    voz.muted = silencio;
-    localStorage.setItem("mpn-silencio", silencio ? "1" : "0");
-    pintarSonido();
+    if (silencio || volumen === 0) { silencio = false; if (volumen === 0) volumen = 0.6; }
+    else silencio = true;
+    guardarSonido();
+  });
+  barraVol.addEventListener("input", () => {
+    volumen = barraVol.valueAsNumber / 100;
+    silencio = false;
+    guardarSonido();
   });
   pintarSonido();
 

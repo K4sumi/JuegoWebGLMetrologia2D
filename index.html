@@ -178,9 +178,17 @@
 
     <!-- Controles del marco: fuera del arte del juego -->
     <div class="ajustes">
-      <button id="btn-sonido" class="icono" type="button" aria-pressed="false" aria-label="Silenciar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M4 9h4l5-4v14l-5-4H4zM16 9l6 6M22 9l-6 6"/></svg>
-      </button>
+      <div class="volumen" role="group" aria-label="Sonido">
+        <button id="btn-sonido" class="icono" type="button" aria-pressed="false" aria-label="Silenciar" data-nivel="2">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9h4l5-4v14l-5-4H4z"/>
+            <path class="v1" d="M16 8.5a5 5 0 0 1 0 7"/>
+            <path class="v2" d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
+            <path class="v0" d="M16 9l6 6M22 9l-6 6"/>
+          </svg>
+        </button>
+        <input id="vol" type="range" min="0" max="100" step="5" value="80" aria-label="Volumen">
+      </div>
       <button id="btn-pantalla" class="icono" type="button" aria-label="Pantalla completa">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
       </button>
