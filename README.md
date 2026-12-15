@@ -23,6 +23,11 @@ Esta versión es un **remaster web**: el mismo juego (pantallas, textos, voces, 
 - Transición de escena con una manecilla de reloj, animaciones de Miss Minutes y respuesta visual al tocar cada botón.
 - Botones de sonido y pantalla completa, aviso para girar el celular, navegación con teclado y respeto por «reducir movimiento».
 
+## Publicado
+
+- Firebase Hosting: https://metrologia-ninos.web.app (sitio `metrologia-ninos` del proyecto `darkrockyrobotics`)
+- Para volver a publicar: `firebase deploy --only hosting:metrologia-ninos`
+
 ## Probar en local
 
 Basta con un servidor estático cualquiera:
